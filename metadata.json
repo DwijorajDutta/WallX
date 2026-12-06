@@ -1,0 +1,6 @@
+{
+  "name": "WallX",
+  "description": "Discover and download high-resolution artistic wallpapers for phones, laptops, and desktops, with a customizable Liquid Glass Always-On Display clock studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
