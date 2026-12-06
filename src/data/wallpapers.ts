@@ -1,4 +1,16 @@
 import { ProceduralArtId, WallpaperCategory, WallpaperItem } from '../types/wallx';
+import wallLiquidObsidian from '../assets/images/wall_liquid_obsidian_1796548621328.jpg';
+import wallBasaltMonolith from '../assets/images/wall_basalt_monolith_1796548618856.jpg';
+import wallCosmicNebula from '../assets/images/wall_cosmic_nebula_1796550410617.jpg';
+import wallKineticPrism from '../assets/images/wall_kinetic_prism_1796550411411.jpg';
+import wallAuroraGlacier from '../assets/images/wall_aurora_glacier_1796550410662.jpg';
+import wallBrutalistSpiral from '../assets/images/wall_brutalist_spiral_1796550412311.jpg';
+import wallSakuraMist from '../assets/images/wall_sakura_mist_1796550411664.jpg';
+import wallBiolumJelly from '../assets/images/wall_biolum_jelly_1796550413952.jpg';
+import wallSilkDunes from '../assets/images/wall_silk_dunes_1796548620013.jpg';
+import wallTerracottaArch from '../assets/images/wall_terracotta_arch_1796548622839.jpg';
+import wallBotanicalShadow from '../assets/images/wall_botanical_shadow_1796548621194.jpg';
+import wallAlpineAlpenglow from '../assets/images/wall_alpine_alpenglow_1796548620419.jpg';
 
 const BASE_WALLPAPERS: WallpaperItem[] = [
   {
@@ -13,7 +25,7 @@ const BASE_WALLPAPERS: WallpaperItem[] = [
     description:
       'Macro studio study of molten dark glass folding over brushed champagne bronze under diffused edge illumination.',
     sourceType: 'image',
-    imageUrl: '/src/assets/images/wall_liquid_obsidian_1796548621328.jpg',
+    imageUrl: wallLiquidObsidian,
     featured: true,
   },
   {
@@ -28,7 +40,7 @@ const BASE_WALLPAPERS: WallpaperItem[] = [
     description:
       'Volcanic sea monoliths emerging from mirror-still Nordic water beneath an overcast twilight mist and amber horizon.',
     sourceType: 'image',
-    imageUrl: '/src/assets/images/wall_basalt_monolith_1796548618856.jpg',
+    imageUrl: wallBasaltMonolith,
     featured: true,
   },
   {
@@ -43,7 +55,7 @@ const BASE_WALLPAPERS: WallpaperItem[] = [
     description:
       'Deep-space astrophotography of interstellar emerald and gold dust pillars framed by crisp pinpoint starlight.',
     sourceType: 'image',
-    imageUrl: '/src/assets/images/wall_cosmic_nebula_1796550410617.jpg',
+    imageUrl: wallCosmicNebula,
     featured: true,
   },
   {
@@ -58,7 +70,7 @@ const BASE_WALLPAPERS: WallpaperItem[] = [
     description:
       'Vertical ribbed optical glass cylinders bending warm amber and sapphire light beams across matte jet black.',
     sourceType: 'image',
-    imageUrl: '/src/assets/images/wall_kinetic_prism_1796550411411.jpg',
+    imageUrl: wallKineticPrism,
   },
   {
     id: 'aurora-arctic-glacier',
@@ -72,7 +84,7 @@ const BASE_WALLPAPERS: WallpaperItem[] = [
     description:
       'Faceted midnight Arctic icebergs reflected on glassy polar water beneath shimmering aurora borealis curtains.',
     sourceType: 'image',
-    imageUrl: '/src/assets/images/wall_aurora_glacier_1796550410662.jpg',
+    imageUrl: wallAuroraGlacier,
   },
   {
     id: 'brutalist-spiral-atrium',
@@ -86,7 +98,7 @@ const BASE_WALLPAPERS: WallpaperItem[] = [
     description:
       'Architectural worm’s-eye perspective ascending through a brutalist concrete spiral staircase lit by golden skylight.',
     sourceType: 'image',
-    imageUrl: '/src/assets/images/wall_brutalist_spiral_1796550412311.jpg',
+    imageUrl: wallBrutalistSpiral,
   },
   {
     id: 'sakura-mountain-fog',
@@ -100,7 +112,7 @@ const BASE_WALLPAPERS: WallpaperItem[] = [
     description:
       'Serene Japanese sumi-e atmosphere capturing a solitary cherry blossom branch emerging from misty mountain fog.',
     sourceType: 'image',
-    imageUrl: '/src/assets/images/wall_sakura_mist_1796550411664.jpg',
+    imageUrl: wallSakuraMist,
   },
   {
     id: 'bioluminescent-medusa',
@@ -114,7 +126,7 @@ const BASE_WALLPAPERS: WallpaperItem[] = [
     description:
       'Deep pelagic macro photograph of a translucent jellyfish glowing with amber and silver-cyan bioluminescent filaments.',
     sourceType: 'image',
-    imageUrl: '/src/assets/images/wall_biolum_jelly_1796550413952.jpg',
+    imageUrl: wallBiolumJelly,
   },
   {
     id: 'silk-dunes',
@@ -128,7 +140,7 @@ const BASE_WALLPAPERS: WallpaperItem[] = [
     description:
       'Aerial twilight study of wind-carved sand ridges split evenly between sunlit ochre slopes and deep obsidian shadow.',
     sourceType: 'image',
-    imageUrl: '/src/assets/images/wall_silk_dunes_1796548620013.jpg',
+    imageUrl: wallSilkDunes,
   },
   {
     id: 'terracotta-arch',
@@ -142,7 +154,7 @@ const BASE_WALLPAPERS: WallpaperItem[] = [
     description:
       'Modernist curved sandstone vaults framing a deep zenith sky with crisp geometric afternoon shadows.',
     sourceType: 'image',
-    imageUrl: '/src/assets/images/wall_terracotta_arch_1796548622839.jpg',
+    imageUrl: wallTerracottaArch,
   },
   {
     id: 'botanical-shadow',
@@ -156,7 +168,7 @@ const BASE_WALLPAPERS: WallpaperItem[] = [
     description:
       'Late-afternoon fern and palm silhouettes projected across matte charcoal plaster in warm directional window light.',
     sourceType: 'image',
-    imageUrl: '/src/assets/images/wall_botanical_shadow_1796548621194.jpg',
+    imageUrl: wallBotanicalShadow,
   },
   {
     id: 'alpine-alpenglow',
@@ -170,7 +182,7 @@ const BASE_WALLPAPERS: WallpaperItem[] = [
     description:
       'High-altitude granite summit illuminated by first amber alpenglow against a serene cobalt twilight sky.',
     sourceType: 'image',
-    imageUrl: '/src/assets/images/wall_alpine_alpenglow_1796548620419.jpg',
+    imageUrl: wallAlpineAlpenglow,
   },
 ];
 

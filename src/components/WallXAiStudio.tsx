@@ -185,6 +185,13 @@ export const WallXAiStudio: React.FC<WallXAiStudioProps> = ({
         }),
       });
 
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error(
+          'WallX.ai prompt generation requires the Node/Express backend with GEMINI_API_KEY. Static hosts like GitHub Pages support all 128 Editions, Device Uploads, and the AOD Studio.'
+        );
+      }
+
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         throw new Error(data.error || 'WallX.ai failed to compose your wallpaper.');
