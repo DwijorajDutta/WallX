@@ -1,6 +1,5 @@
 import { DownloadPreset, ProceduralArtId, ProceduralParams, WallpaperItem } from '../types/wallx';
 import { renderExtraSceneEngine } from './extraSceneEngines';
-import { renderAiSceneToCanvas } from './aiSceneRenderer';
 
 export const DOWNLOAD_PRESETS: DownloadPreset[] = [
   {
@@ -712,9 +711,7 @@ export async function exportWallpaperDownload(
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas 2D context unavailable');
 
-  if (wallpaper.sourceType === 'ai_scene' && wallpaper.aiScene) {
-    renderAiSceneToCanvas(ctx, wallpaper.aiScene, preset.width, preset.height);
-  } else if (wallpaper.sourceType === 'procedural' && wallpaper.proceduralId) {
+  if (wallpaper.sourceType === 'procedural' && wallpaper.proceduralId) {
     renderProceduralArtworkToCanvas(
       ctx,
       wallpaper.proceduralId,

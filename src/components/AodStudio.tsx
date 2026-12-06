@@ -41,6 +41,9 @@ const DIGITAL_OPTIONS: Array<{ id: DigitalClockStyle; label: string; sample: str
   { id: 'outline_hollow', label: 'Outline Hollow', sample: '09:41' },
   { id: 'matrix_mono', label: 'Matrix Mono', sample: '09:41:28' },
   { id: 'minimal_horizon', label: 'Minimal Horizon', sample: '09 | 41' },
+  { id: 'dual_timezone', label: 'Dual Timezone', sample: '09:41 · UTC' },
+  { id: 'vertical_pillar', label: 'Vertical Pillar', sample: '09 — 41' },
+  { id: 'typography_bold', label: 'Bold Asymmetric', sample: '09 41' },
 ];
 
 const ANALOG_OPTIONS: Array<{ id: AnalogClockStyle; label: string; detail: string }> = [
@@ -48,6 +51,9 @@ const ANALOG_OPTIONS: Array<{ id: AnalogClockStyle; label: string; detail: strin
   { id: 'observatory_minimal', label: 'Observatory', detail: 'Concentric dial' },
   { id: 'brutalist_dial', label: 'Brutalist Dial', detail: '12 / 3 / 6 / 9' },
   { id: 'solar_horizon', label: 'Solar Horizon', detail: '60-tick ring' },
+  { id: 'regulator_split', label: 'Regulator Split', detail: 'Twin sub-dials' },
+  { id: 'skeleton_compass', label: 'Skeleton Compass', detail: 'N / E / S / W' },
+  { id: 'sunburst_chronograph', label: 'Sunburst Chrono', detail: '24-ray & 60 track' },
 ];
 
 const GLASS_FRAME_OPTIONS: Array<{ id: GlassFrameMode; label: string }> = [
@@ -111,7 +117,7 @@ export const AodStudio: React.FC<AodStudioProps> = ({
             Always-On Display Customizer
           </p>
           <h2 className="font-display text-2xl sm:text-4xl font-semibold tracking-tight text-white mt-1.5 text-balance">
-            AOD Studio &amp; Liquid Glass Optics
+            AOD StudioX &amp; Liquid Glass Optics
           </h2>
         </div>
 

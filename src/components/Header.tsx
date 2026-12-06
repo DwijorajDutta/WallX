@@ -3,10 +3,9 @@ import { Menu, X } from 'lucide-react';
 
 interface HeaderProps {
   onLaunchFullscreenAod: () => void;
-  onNavigateSaved: () => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onLaunchFullscreenAod, onNavigateSaved }) => {
+export const Header: React.FC<HeaderProps> = ({ onLaunchFullscreenAod }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
@@ -32,24 +31,23 @@ export const Header: React.FC<HeaderProps> = ({ onLaunchFullscreenAod, onNavigat
             Discover
           </a>
           <a
-            href="#wallx-ai"
+            href="#collections"
             className="hover:text-white hover:underline underline-offset-4 decoration-[#F2B705] transition-colors whitespace-nowrap shrink-0"
           >
-            WallX.ai
+            Collections
+          </a>
+          <a
+            href="#upload"
+            className="hover:text-white hover:underline underline-offset-4 decoration-[#F2B705] transition-colors whitespace-nowrap shrink-0"
+          >
+            Upload
           </a>
           <a
             href="#aod-studio"
             className="hover:text-white hover:underline underline-offset-4 decoration-[#F2B705] transition-colors whitespace-nowrap shrink-0"
           >
-            AOD Studio
+            AOD StudioX
           </a>
-          <button
-            type="button"
-            onClick={onNavigateSaved}
-            className="hover:text-white hover:underline underline-offset-4 decoration-[#F2B705] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            Saved
-          </button>
         </nav>
 
         {/* Zone 3: 1 primary action + compact mobile menu trigger */}
@@ -86,29 +84,26 @@ export const Header: React.FC<HeaderProps> = ({ onLaunchFullscreenAod, onNavigat
             Discover
           </a>
           <a
-            href="#wallx-ai"
+            href="#collections"
             onClick={() => setMobileMenuOpen(false)}
             className="py-1.5 hover:text-white whitespace-nowrap shrink-0"
           >
-            WallX.ai
+            Collections
+          </a>
+          <a
+            href="#upload"
+            onClick={() => setMobileMenuOpen(false)}
+            className="py-1.5 hover:text-white whitespace-nowrap shrink-0"
+          >
+            Upload
           </a>
           <a
             href="#aod-studio"
             onClick={() => setMobileMenuOpen(false)}
             className="py-1.5 hover:text-white whitespace-nowrap shrink-0"
           >
-            AOD Studio
+            AOD StudioX
           </a>
-          <button
-            type="button"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              onNavigateSaved();
-            }}
-            className="py-1.5 hover:text-white whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            Saved
-          </button>
         </nav>
       )}
     </header>

@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Image as ImageIcon } from 'lucide-react';
 import { WallpaperItem } from '../types/wallx';
 import { getProceduralPreviewDataUrl } from '../utils/proceduralArt';
-import { getAiScenePreviewDataUrl } from '../utils/aiSceneRenderer';
 
 interface WallpaperImageProps {
   wallpaper: WallpaperItem;
@@ -21,35 +20,24 @@ export const WallpaperImage: React.FC<WallpaperImageProps> = ({
   const [hasError, setHasError] = useState(false);
   const [renderedSrc, setRenderedSrc] = useState<string>('');
 
-  const isCanvasRendered =
-    wallpaper.sourceType === 'procedural' || wallpaper.sourceType === 'ai_scene';
+  const isProcedural = wallpaper.sourceType === 'procedural';
 
   useEffect(() => {
     setHasError(false);
-    if (!isCanvasRendered) {
+    if (!isProcedural) {
       setRenderedSrc('');
       return;
     }
 
     let cancelled = false;
     const renderArt = () => {
-      if (cancelled) return;
-      let url = '';
-      if (wallpaper.sourceType === 'ai_scene' && wallpaper.aiScene) {
-        url = getAiScenePreviewDataUrl(
-          wallpaper.id,
-          wallpaper.aiScene,
-          previewWidth,
-          previewHeight
-        );
-      } else if (wallpaper.sourceType === 'procedural' && wallpaper.proceduralId) {
-        url = getProceduralPreviewDataUrl(
-          wallpaper.proceduralId,
-          previewWidth,
-          previewHeight,
-          wallpaper.proceduralParams
-        );
-      }
+      if (cancelled || !wallpaper.proceduralId) return;
+      const url = getProceduralPreviewDataUrl(
+        wallpaper.proceduralId,
+        previewWidth,
+        previewHeight,
+        wallpaper.proceduralParams
+      );
       if (!cancelled) {
         setRenderedSrc(url);
       }
@@ -78,11 +66,11 @@ export const WallpaperImage: React.FC<WallpaperImageProps> = ({
       cancelled = true;
       observer.disconnect();
     };
-  }, [wallpaper, isCanvasRendered, previewWidth, previewHeight]);
+  }, [wallpaper, isProcedural, previewWidth, previewHeight]);
 
-  const src = isCanvasRendered ? renderedSrc : wallpaper.imageUrl ?? '';
+  const src = isProcedural ? renderedSrc : wallpaper.imageUrl ?? '';
 
-  if (isCanvasRendered && !renderedSrc) {
+  if (isProcedural && !renderedSrc) {
     return (
       <div
         ref={containerRef}

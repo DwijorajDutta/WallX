@@ -1,7 +1,6 @@
 import React, { useMemo } from 'react';
 import { AodConfig, WallpaperItem } from '../types/wallx';
 import { getProceduralPreviewDataUrl } from '../utils/proceduralArt';
-import { getAiScenePreviewDataUrl } from '../utils/aiSceneRenderer';
 
 interface AodBackgroundCanvasProps {
   config: AodConfig;
@@ -24,14 +23,6 @@ export const AodBackgroundCanvas: React.FC<AodBackgroundCanvasProps> = ({
       return config.customImageUrl;
     }
     if (config.backgroundMode === 'wallpaper' && activeWallpaper) {
-      if (activeWallpaper.sourceType === 'ai_scene' && activeWallpaper.aiScene) {
-        return getAiScenePreviewDataUrl(
-          activeWallpaper.id,
-          activeWallpaper.aiScene,
-          highRes ? 1440 : 800,
-          highRes ? 2560 : 1420
-        );
-      }
       if (activeWallpaper.sourceType === 'procedural' && activeWallpaper.proceduralId) {
         return getProceduralPreviewDataUrl(
           activeWallpaper.proceduralId,

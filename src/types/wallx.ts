@@ -1,5 +1,3 @@
-import { AiWallpaperScene } from './aiScene';
-
 export type WallpaperCategory =
   | 'All'
   | 'Architectural'
@@ -80,11 +78,10 @@ export interface WallpaperItem {
   aspectHint: string;
   palette: [string, string, string];
   description: string;
-  sourceType: 'image' | 'procedural' | 'ai_scene';
+  sourceType: 'image' | 'procedural';
   imageUrl?: string;
   proceduralId?: ProceduralArtId;
   proceduralParams?: ProceduralParams;
-  aiScene?: AiWallpaperScene;
   isUserCreated?: boolean;
   featured?: boolean;
 }
@@ -106,13 +103,19 @@ export type DigitalClockStyle =
   | 'chrono_split'
   | 'outline_hollow'
   | 'matrix_mono'
-  | 'minimal_horizon';
+  | 'minimal_horizon'
+  | 'dual_timezone'
+  | 'vertical_pillar'
+  | 'typography_bold';
 
 export type AnalogClockStyle =
   | 'swiss_bauhaus'
   | 'observatory_minimal'
   | 'brutalist_dial'
-  | 'solar_horizon';
+  | 'solar_horizon'
+  | 'regulator_split'
+  | 'skeleton_compass'
+  | 'sunburst_chronograph';
 
 export type GlassFrameMode = 'frameless' | 'liquid_card' | 'crystal_dial' | 'full_veil';
 

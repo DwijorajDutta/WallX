@@ -60,7 +60,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               className="px-6 py-3 text-sm font-medium text-zinc-200 hover:text-white border border-white/15 hover:border-white/30 bg-white/[0.03] hover:bg-white/[0.06] rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B705]"
             >
               <Maximize2 className="w-4 h-4 text-[#F2B705]" aria-hidden="true" />
-              <span>Customize AOD Clock</span>
+              <span>Open AOD StudioX</span>
             </button>
           </div>
         </div>
@@ -124,10 +124,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
         <div className="py-5 pr-4 lg:px-6">
           <div className="font-display font-mono-tabular text-2xl sm:text-3xl font-semibold text-white">
-            9 Clock Faces
+            15 Clock Faces
           </div>
           <div className="text-xs sm:text-sm text-zinc-400 mt-1">
-            5 digital &amp; 4 analog horology dials
+            8 digital &amp; 7 analog horology dials
           </div>
         </div>
         <div className="py-5 pl-4 lg:px-6 lg:last:pr-0">

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Download, Heart, Monitor, Search, Smartphone, Sparkles } from 'lucide-react';
+import { Download, Monitor, Search, Smartphone, Sparkles } from 'lucide-react';
 import { WallpaperCategory, WallpaperItem } from '../types/wallx';
 import { WallpaperImage } from './WallpaperImage';
 
@@ -8,21 +8,19 @@ export type GalleryAspectMode = 'phone' | 'desktop';
 interface WallpaperGalleryProps {
   wallpapers: WallpaperItem[];
   totalEditionsCount: number;
-  selectedCategory: WallpaperCategory | 'Saved';
-  onSelectCategory: (category: WallpaperCategory | 'Saved') => void;
+  selectedCategory: WallpaperCategory;
+  onSelectCategory: (category: WallpaperCategory) => void;
   searchQuery: string;
   onSearchChange: (q: string) => void;
   aspectMode: GalleryAspectMode;
   onAspectModeChange: (mode: GalleryAspectMode) => void;
-  savedIds: string[];
-  onToggleSave: (id: string) => void;
   onOpenLightbox: (wallpaper: WallpaperItem) => void;
   onQuickDownload: (wallpaper: WallpaperItem) => void;
   onSetAsAod: (wallpaper: WallpaperItem) => void;
   downloadingId: string | null;
 }
 
-const CATEGORIES: Array<WallpaperCategory | 'Saved'> = [
+const CATEGORIES: WallpaperCategory[] = [
   'All',
   'Architectural',
   'Landscape',
@@ -34,7 +32,6 @@ const CATEGORIES: Array<WallpaperCategory | 'Saved'> = [
   'Kinetic',
   'Chromatic',
   'Organic',
-  'Saved',
 ];
 
 const PAGE_SIZE = 24;
@@ -48,8 +45,6 @@ export const WallpaperGallery: React.FC<WallpaperGalleryProps> = ({
   onSearchChange,
   aspectMode,
   onAspectModeChange,
-  savedIds,
-  onToggleSave,
   onOpenLightbox,
   onQuickDownload,
   onSetAsAod,
@@ -95,7 +90,6 @@ export const WallpaperGallery: React.FC<WallpaperGalleryProps> = ({
         >
           {CATEGORIES.map((cat) => {
             const isActive = selectedCategory === cat;
-            const label = cat === 'Saved' ? `Saved (${savedIds.length})` : cat;
             return (
               <button
                 key={cat}
@@ -109,7 +103,7 @@ export const WallpaperGallery: React.FC<WallpaperGalleryProps> = ({
                     : 'bg-[#121215] text-zinc-400 hover:text-white border border-white/[0.06]'
                 }`}
               >
-                {label}
+                {cat}
               </button>
             );
           })}
@@ -178,9 +172,7 @@ export const WallpaperGallery: React.FC<WallpaperGalleryProps> = ({
             No wallpapers match this view
           </p>
           <p className="text-sm text-zinc-400 mt-1.5">
-            {selectedCategory === 'Saved'
-              ? 'Save any artwork with the heart icon to build your personal collection.'
-              : 'Try clearing your search filter or switching back to All editions.'}
+            Try clearing your search filter or switching back to All editions.
           </p>
           <button
             type="button"
@@ -203,7 +195,6 @@ export const WallpaperGallery: React.FC<WallpaperGalleryProps> = ({
             }`}
           >
             {displayedWallpapers.map((item) => {
-              const isSaved = savedIds.includes(item.id);
               const isDownloading = downloadingId === item.id;
               return (
                 <article key={item.id} className="group flex flex-col">
@@ -223,22 +214,6 @@ export const WallpaperGallery: React.FC<WallpaperGalleryProps> = ({
                         wallpaper={item}
                         className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                       />
-                    </button>
-
-                    {/* Top-Right Save Button */}
-                    <button
-                      type="button"
-                      onClick={() => onToggleSave(item.id)}
-                      aria-label={
-                        isSaved ? `Remove ${item.title} from saved` : `Save ${item.title}`
-                      }
-                      className={`absolute top-3 right-3 w-10 h-10 rounded-xl flex items-center justify-center backdrop-blur-md border transition-colors cursor-pointer ${
-                        isSaved
-                          ? 'bg-[#F2B705] border-[#F2B705] text-[#050505]'
-                          : 'bg-black/50 border-white/15 text-white hover:bg-black/75'
-                      }`}
-                    >
-                      <Heart className={`w-4 h-4 ${isSaved ? 'fill-current' : ''}`} />
                     </button>
 
                     {/* Bottom Hover/Touch Action Bar */}

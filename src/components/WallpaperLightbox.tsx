@@ -1,13 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { Check, Download, Heart, Monitor, Smartphone, Sparkles, X } from 'lucide-react';
+import { Check, Download, Monitor, Smartphone, Sparkles, X } from 'lucide-react';
 import { DownloadPreset, WallpaperItem } from '../types/wallx';
 import { DOWNLOAD_PRESETS, exportWallpaperDownload } from '../utils/proceduralArt';
 import { WallpaperImage } from './WallpaperImage';
 
 interface WallpaperLightboxProps {
   wallpaper: WallpaperItem | null;
-  isSaved: boolean;
-  onToggleSave: (id: string) => void;
   onClose: () => void;
   onUseInAod: (wallpaper: WallpaperItem) => void;
 }
@@ -16,8 +14,6 @@ type PreviewFit = 'raw' | 'phone' | 'desktop';
 
 export const WallpaperLightbox: React.FC<WallpaperLightboxProps> = ({
   wallpaper,
-  isSaved,
-  onToggleSave,
   onClose,
   onUseInAod,
 }) => {
@@ -222,20 +218,6 @@ export const WallpaperLightbox: React.FC<WallpaperLightboxProps> = ({
             >
               <Sparkles className="w-4 h-4" aria-hidden="true" />
               <span>Set as AOD Background</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onToggleSave(wallpaper.id)}
-              aria-label={isSaved ? 'Remove from saved' : 'Save wallpaper'}
-              className={`px-4 py-3 text-sm font-medium rounded-xl border flex items-center gap-2 transition-colors cursor-pointer ${
-                isSaved
-                  ? 'bg-white/15 border-white/30 text-white'
-                  : 'bg-[#151519] border-white/10 text-zinc-300 hover:text-white'
-              }`}
-            >
-              <Heart className={`w-4 h-4 ${isSaved ? 'fill-[#F2B705] text-[#F2B705]' : ''}`} />
-              <span>{isSaved ? 'Saved' : 'Save'}</span>
             </button>
           </div>
         </div>

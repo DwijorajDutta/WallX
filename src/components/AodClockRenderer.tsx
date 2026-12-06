@@ -57,6 +57,10 @@ export const AodClockRenderer: React.FC<AodClockRendererProps> = ({
   const ss = String(now.getSeconds()).padStart(2, '0');
   const ampm = hoursRaw >= 12 ? 'PM' : 'AM';
 
+  // UTC reference time for Dual Timezone clock option
+  const utcHH = String(now.getUTCHours()).padStart(2, '0');
+  const utcMM = String(now.getUTCMinutes()).padStart(2, '0');
+
   const dayName = now.toLocaleDateString('en-US', { weekday: 'long' });
   const dateLabel = now.toLocaleDateString('en-US', {
     month: 'short',
@@ -189,7 +193,6 @@ export const AodClockRenderer: React.FC<AodClockRendererProps> = ({
                 </span>
               )}
             </div>
-            {/* Live second hairline bar */}
             <div className="w-40 sm:w-52 h-[2px] bg-white/15 rounded-full overflow-hidden mt-3">
               <div
                 className="h-full transition-all duration-150"
@@ -300,6 +303,125 @@ export const AodClockRenderer: React.FC<AodClockRendererProps> = ({
             )}
           </div>
         );
+
+      case 'dual_timezone':
+        return (
+          <div className="flex flex-col items-center select-none text-center">
+            <div
+              className="font-display font-semibold tracking-tight tabular-nums leading-none"
+              style={{
+                fontSize: compact ? '2.9rem' : 'clamp(3.1rem, 6.2vw, 5.2rem)',
+                color: ink.primary,
+              }}
+            >
+              {hh}:{mm}
+              {config.showSeconds && (
+                <span
+                  className="font-mono-tabular text-lg sm:text-2xl ml-2 font-normal"
+                  style={{ color: ink.accent }}
+                >
+                  {ss}
+                </span>
+              )}
+            </div>
+            <div
+              className="mt-2.5 font-mono-tabular text-[11px] sm:text-xs tracking-[0.16em]"
+              style={{ color: ink.secondary }}
+            >
+              <span>LOCAL {!config.use24Hour ? ampm : '24H'}</span>
+              <span aria-hidden="true"> · </span>
+              <span style={{ color: ink.accent }}>
+                UTC {utcHH}:{utcMM}
+              </span>
+            </div>
+          </div>
+        );
+
+      case 'vertical_pillar':
+        return (
+          <div className="flex flex-col items-center select-none text-center gap-1.5">
+            <span
+              className="font-display font-semibold tracking-tight tabular-nums leading-none"
+              style={{
+                fontSize: compact ? '2.5rem' : 'clamp(2.8rem, 5.5vw, 4.5rem)',
+                color: ink.primary,
+              }}
+            >
+              {hh}
+            </span>
+            <span
+              className="w-8 h-[1px]"
+              style={{ backgroundColor: ink.accent }}
+              aria-hidden="true"
+            />
+            <span
+              className="font-display font-medium tracking-tight tabular-nums leading-none"
+              style={{
+                fontSize: compact ? '2.5rem' : 'clamp(2.8rem, 5.5vw, 4.5rem)',
+                color: ink.secondary,
+              }}
+            >
+              {mm}
+            </span>
+            {config.showSeconds && (
+              <>
+                <span
+                  className="w-6 h-[1px]"
+                  style={{ backgroundColor: 'rgba(255,255,255,0.2)' }}
+                  aria-hidden="true"
+                />
+                <span
+                  className="font-mono-tabular text-base sm:text-xl leading-none"
+                  style={{ color: ink.accent }}
+                >
+                  {ss}
+                </span>
+              </>
+            )}
+            {!config.use24Hour && (
+              <span
+                className="mt-1 font-mono-tabular text-[11px] tracking-[0.22em]"
+                style={{ color: ink.secondary }}
+              >
+                {ampm}
+              </span>
+            )}
+          </div>
+        );
+
+      case 'typography_bold':
+        return (
+          <div className="flex items-start gap-2.5 select-none">
+            <span
+              className="font-display font-bold tracking-[-0.05em] tabular-nums leading-[0.84]"
+              style={{
+                fontSize: compact ? '3.6rem' : 'clamp(4rem, 8.2vw, 7rem)',
+                color: ink.primary,
+              }}
+            >
+              {hh}
+            </span>
+            <div className="flex flex-col items-start justify-between pt-0.5 leading-none">
+              <span
+                className="font-display font-light tracking-[-0.03em] tabular-nums"
+                style={{
+                  fontSize: compact ? '1.85rem' : 'clamp(2rem, 4.2vw, 3.4rem)',
+                  color: ink.accent,
+                }}
+              >
+                {mm}
+              </span>
+              <span
+                className="font-mono-tabular text-xs sm:text-sm tracking-[0.14em] mt-1.5"
+                style={{ color: ink.secondary }}
+              >
+                {config.showSeconds ? `${ss}s` : ''}
+                {config.showSeconds && !config.use24Hour ? ' ' : ''}
+                {!config.use24Hour ? ampm : ''}
+              </span>
+            </div>
+          </div>
+        );
     }
   };
 
@@ -315,7 +437,6 @@ export const AodClockRenderer: React.FC<AodClockRendererProps> = ({
         role="img"
         aria-label={`Analog clock showing ${hh}:${mm}`}
       >
-        {/* Dial Outer Rim & Indices by Style */}
         {config.analogStyle === 'swiss_bauhaus' && (
           <>
             <circle
@@ -483,17 +604,223 @@ export const AodClockRenderer: React.FC<AodClockRendererProps> = ({
           </>
         )}
 
-        {/* Hour Hand */}
-        <line
-          x1="120"
-          y1="128"
-          x2="120"
-          y2="64"
-          stroke={ink.primary}
-          strokeWidth={config.analogStyle === 'brutalist_dial' ? '6' : '4.5'}
-          strokeLinecap="round"
-          transform={`rotate(${hrDeg} 120 120)`}
-        />
+        {config.analogStyle === 'regulator_split' && (
+          <>
+            <circle
+              cx="120"
+              cy="120"
+              r="112"
+              fill="none"
+              stroke={ink.secondary}
+              strokeOpacity="0.3"
+              strokeWidth="1.5"
+            />
+            {/* Upper hour sub-dial */}
+            <circle
+              cx="120"
+              cy="76"
+              r="28"
+              fill="none"
+              stroke={ink.secondary}
+              strokeOpacity="0.35"
+              strokeWidth="1.2"
+            />
+            {[0, 90, 180, 270].map((d) => (
+              <line
+                key={d}
+                x1="120"
+                y1="50"
+                x2="120"
+                y2="55"
+                stroke={ink.primary}
+                strokeWidth="1.5"
+                transform={`rotate(${d} 120 76)`}
+              />
+            ))}
+            <line
+              x1="120"
+              y1="78"
+              x2="120"
+              y2="56"
+              stroke={ink.accent}
+              strokeWidth="2.8"
+              strokeLinecap="round"
+              transform={`rotate(${hrDeg} 120 76)`}
+            />
+            <circle cx="120" cy="76" r="2.8" fill={ink.primary} />
+
+            {/* Lower seconds sub-dial */}
+            <circle
+              cx="120"
+              cy="166"
+              r="26"
+              fill="none"
+              stroke={ink.secondary}
+              strokeOpacity="0.35"
+              strokeWidth="1.2"
+            />
+            {config.showSeconds && (
+              <line
+                x1="120"
+                y1="170"
+                x2="120"
+                y2="145"
+                stroke={ink.accent}
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                transform={`rotate(${secDeg} 120 166)`}
+              />
+            )}
+            <circle cx="120" cy="166" r="2.2" fill={ink.accent} />
+
+            {/* Perimeter minute track */}
+            {Array.from({ length: 12 }).map((_, i) => (
+              <line
+                key={i}
+                x1="120"
+                y1="14"
+                x2="120"
+                y2="24"
+                stroke={ink.primary}
+                strokeOpacity="0.7"
+                strokeWidth="2"
+                transform={`rotate(${i * 30} 120 120)`}
+              />
+            ))}
+          </>
+        )}
+
+        {config.analogStyle === 'skeleton_compass' && (
+          <>
+            <circle
+              cx="120"
+              cy="120"
+              r="112"
+              fill="none"
+              stroke={ink.primary}
+              strokeOpacity="0.32"
+              strokeWidth="1.5"
+            />
+            <circle
+              cx="120"
+              cy="120"
+              r="92"
+              fill="none"
+              stroke={ink.accent}
+              strokeOpacity="0.3"
+              strokeWidth="1"
+            />
+            <circle
+              cx="120"
+              cy="120"
+              r="42"
+              fill="none"
+              stroke={ink.secondary}
+              strokeOpacity="0.22"
+              strokeWidth="1"
+            />
+            {[0, 90, 180, 270].map((d, idx) => {
+              const labels = ['N', 'E', 'S', 'W'];
+              const rad = ((d - 90) * Math.PI) / 180;
+              const tx = 120 + Math.cos(rad) * 102;
+              const ty = 120 + Math.sin(rad) * 102 + 4;
+              return (
+                <text
+                  key={d}
+                  x={tx}
+                  y={ty}
+                  textAnchor="middle"
+                  fill={idx === 0 ? ink.accent : ink.primary}
+                  fontSize="11"
+                  fontWeight="600"
+                  fontFamily="JetBrains Mono, monospace"
+                >
+                  {labels[idx]}
+                </text>
+              );
+            })}
+            {/* Crossed skeleton bridges */}
+            <line
+              x1="48"
+              y1="120"
+              x2="192"
+              y2="120"
+              stroke={ink.secondary}
+              strokeOpacity="0.16"
+              strokeWidth="1"
+            />
+            <line
+              x1="120"
+              y1="48"
+              x2="120"
+              y2="192"
+              stroke={ink.secondary}
+              strokeOpacity="0.16"
+              strokeWidth="1"
+            />
+          </>
+        )}
+
+        {config.analogStyle === 'sunburst_chronograph' && (
+          <>
+            {Array.from({ length: 24 }).map((_, i) => (
+              <line
+                key={i}
+                x1="120"
+                y1="26"
+                x2="120"
+                y2="92"
+                stroke={ink.secondary}
+                strokeOpacity={i % 2 === 0 ? '0.16' : '0.07'}
+                strokeWidth="1"
+                transform={`rotate(${i * 15} 120 120)`}
+              />
+            ))}
+            <circle
+              cx="120"
+              cy="120"
+              r="112"
+              fill="none"
+              stroke={ink.accent}
+              strokeOpacity="0.38"
+              strokeWidth="1.5"
+            />
+            {Array.from({ length: 12 }).map((_, i) => {
+              const angle = ((i * 30 - 90) * Math.PI) / 180;
+              const label = i === 0 ? '60' : String(i * 5).padStart(2, '0');
+              const tx = 120 + Math.cos(angle) * 98;
+              const ty = 120 + Math.sin(angle) * 98 + 4;
+              return (
+                <text
+                  key={i}
+                  x={tx}
+                  y={ty}
+                  textAnchor="middle"
+                  fill={i % 3 === 0 ? ink.accent : ink.secondary}
+                  fontSize="10"
+                  fontWeight="600"
+                  fontFamily="JetBrains Mono, monospace"
+                >
+                  {label}
+                </text>
+              );
+            })}
+          </>
+        )}
+
+        {/* Standard Central Hands (omitted for regulator_split hour since it has its own sub-dial) */}
+        {config.analogStyle !== 'regulator_split' && (
+          <line
+            x1="120"
+            y1="128"
+            x2="120"
+            y2="64"
+            stroke={ink.primary}
+            strokeWidth={config.analogStyle === 'brutalist_dial' ? '6' : '4.5'}
+            strokeLinecap="round"
+            transform={`rotate(${hrDeg} 120 120)`}
+          />
+        )}
 
         {/* Minute Hand */}
         <line
@@ -508,7 +835,7 @@ export const AodClockRenderer: React.FC<AodClockRendererProps> = ({
         />
 
         {/* Sweep Second Hand */}
-        {config.showSeconds && (
+        {config.showSeconds && config.analogStyle !== 'regulator_split' && (
           <g transform={`rotate(${secDeg} 120 120)`}>
             <line
               x1="120"
@@ -539,7 +866,6 @@ export const AodClockRenderer: React.FC<AodClockRendererProps> = ({
         className={`relative overflow-hidden transition-all duration-200 flex flex-col items-center ${containerPadding}`}
         style={glassSurfaceStyle}
       >
-        {/* Diagonal Liquid Glass Specular Sheen */}
         {isCardOrDial && sheenFrac > 0 && (
           <div
             className="pointer-events-none absolute inset-0"
